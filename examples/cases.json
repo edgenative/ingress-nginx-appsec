@@ -1,0 +1,10 @@
+[
+ {"name": "benign", "host": "app.example.com", "uri": "/", "expect": "allow"},
+ {"name": "CRS: SQLi still blocked", "host": "app.example.com", "uri": "/search?q=1%27%20OR%20%271%27=%271", "expect": "block"},
+ {"name": "10001: '; Create ticket' in notes passes", "method": "POST", "host": "app.example.com", "uri": "/tickets/42/edit", "headers": {"Content-Type": "application/x-www-form-urlencoded"}, "body": "notes=see+above%3B+Create+ticket", "expect": "allow"},
+ {"name": "10001 stays narrow: same notes elsewhere blocked", "method": "POST", "host": "app.example.com", "uri": "/tickets/new", "headers": {"Content-Type": "application/x-www-form-urlencoded"}, "body": "notes=see+above%3B+Create+ticket", "expect": "block"},
+ {"name": "10002: PUT on the API passes", "method": "PUT", "host": "api.example.com", "uri": "/v1/items/1", "headers": {"Content-Type": "application/json"}, "body": "{\"a\": 1}", "expect": "allow"},
+ {"name": "10002 stays narrow: PUT elsewhere blocked", "method": "PUT", "host": "app.example.com", "uri": "/x", "expect": "block"},
+ {"name": "10003: /internal/ denied", "host": "app.example.com", "uri": "/internal/metrics", "expect": "block"},
+ {"name": "block-user-agents: GPTBot", "host": "app.example.com", "uri": "/", "ua": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "expect": "block"}
+]
